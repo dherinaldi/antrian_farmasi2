@@ -56,12 +56,11 @@
                         </div>
                         <div class="mb-3">
                             <label for="intervalSelect" class="form-label">Interval Pergantian (detik)</label>
-                            <select id="intervalSelect" class="form-select">
-                                <option value="5000">5 Detik</option>
-                                <option value="10000">10 Detik</option>
-                                <option value="15000" selected>15 Detik</option>
-                                <option value="30000">30 Detik</option>
+                            <select id="intervalSelect" class="form-select">   
+                                <option value="30000" selected>30 Detik</option>
                                 <option value="60000">60 Detik</option>
+                                <option value="120000">120 Detik</option>
+                                <option value="240000">240 Detik</option>
                             </select>
                         </div>
                         <div class="mb-3">

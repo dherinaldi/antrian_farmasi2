@@ -133,6 +133,8 @@
     const poli = urlParams.get("poli"); // "102010201,102010202"
     const interval = urlParams.get("interval"); // "102010201,102010202"
 
+    console.log(poli, interval);
+
     let poliData = {};
     let poliList = [];
     let currentIndex = 0;
@@ -154,8 +156,7 @@
             poli: poli
         }, function(data) {
             poliData = data;
-            poliList = Object.keys(data);
-            showPoli(); // tampilkan pertama kali
+            poliList = Object.keys(data);           
         });
     }
 

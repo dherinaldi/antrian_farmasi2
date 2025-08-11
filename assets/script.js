@@ -78,9 +78,9 @@ function autoScroll(elementId) {
 }
 
 setInterval(updateTime, 1000);
-setInterval(showPoli, 10000);
+setInterval(showPoli, interval);
 updateTime();
 fetchData();
-setInterval(fetchData, interval);
+setInterval(fetchData, 30000);
 
 ["listDipanggil", "listMenunggu", "listSudah"].forEach((id) => autoScroll(id));

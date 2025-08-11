@@ -37,7 +37,7 @@ $query_order = "SELECT k.NOPEN, DATE_FORMAT(or2.TANGGAL, '%d-%m-%Y %H:%i:%s') AS
 	LEFT JOIN `master`.ruangan r ON r.ID = k.RUANGAN
     LEFT JOIN layanan.order_detil_resep odr ON odr.ORDER_ID = or2.NOMOR
 	WHERE or2.TUJUAN = 103010201 AND or2.STATUS = 1
-    AND r.ID in ('102010108') #set hanya poli JANTUNG disini 
+    -- AND r.ID in ('102010108') #set hanya poli JANTUNG disini 
      AND DATE(or2.TANGGAL) = DATE(NOW())
     -- AND DATE(or2.TANGGAL) between '2025-04-20 00:00:00' and NOW()
 	GROUP BY k.NOPEN
@@ -80,7 +80,7 @@ LEFT JOIN (
 WHERE k.RUANGAN = 103010201 AND k.STATUS = 2
 -- AND r.ID in ('102010108') #set hanya poli JANTUNG disini 
 -- AND DATE(k.MASUK) = DATE(NOW())
-AND c_telaah.C_TELAAH < 3 # telaah akhir minimal centang 3 data
+-- AND c_telaah.C_TELAAH < 3 # telaah akhir minimal centang 3 data
 AND DATE(k.MASUK) = DATE(NOW())
 -- AND DATE(k.MASUK) between '2025-04-20 00:00:00' and NOW()
 GROUP BY k.NOPEN

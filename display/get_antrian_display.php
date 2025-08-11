@@ -1,6 +1,6 @@
 <?php
 #require '../connect.php';
-include_once(__DIR__ .'/../connect.php');
+include_once __DIR__ . '/../connect.php';
 
 /* $data = [
   ['id' => 1, 'no_antrian' => 1, 'nama_pasien' => 'Aliyah', 'no_rm' => '0001', 'waktu_kunjungan' => '2025-08-07 17:36:11', 'status' => 'menunggu', 'poli' => 'ANAK'],
@@ -17,7 +17,9 @@ $tanggal_akhir = isset($_REQUEST['tanggal_akhir']) && strtotime($_REQUEST['tangg
 ? date('Y-m-d 23:59:59', strtotime($_REQUEST['tanggal_akhir']))
 : date('Y-m-d 23:59:59');
 
-$s_poli = $_REQUEST['poli']? " AND ru.ID in (".$_REQUEST['poli'].")" : '';
+$s_poli = ! empty($_REQUEST['poli'])
+? " AND ru.ID in (" . $_REQUEST['poli'] . ")"
+: '';
 
 #echo $s_poli;
 
@@ -29,11 +31,11 @@ LEFT JOIN pendaftaran.pendaftaran  pen ON pen.NOMOR = antri_ru.REF
 LEFT JOIN `master`.pasien pas ON pas.NORM = pen.NORM
 LEFT JOIN pendaftaran.kunjungan kun ON kun.NOPEN = antri_ru.REF
 LEFT JOIN `master`.ruangan ru ON ru.ID = antri_ru.RUANGAN AND ru.JENIS_KUNJUNGAN IN (1) AND ru.JENIS IN (5)
-WHERE 0 = 0 
+WHERE 0 = 0
 #AND antri_ru.REF IN (2412050003,2506030003,2303290224)
 $s_poli
 $s_tanggal
-AND ru.DESKRIPSI IS NOT NULL 
+AND ru.DESKRIPSI IS NOT NULL
 AND antri_ru.`STATUS` IN (1,2)
 
 GROUP BY antri_ru.REF

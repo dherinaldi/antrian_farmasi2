@@ -86,6 +86,7 @@
         color: red;
         font-weight: bold;
     }
+    
     </style>
 </head>
 
@@ -109,6 +110,34 @@
     <script src="assets/clock.js"></script>
 
     <script>
+    function autoScrollColumn(columnId) {
+        const col = document.getElementById(columnId);
+
+        // Reset scroll ke atas
+        col.scrollTop = 0;
+
+        // Cek jumlah item
+        const items = col.querySelectorAll(".item").length;
+        if (items <= 10) return; // Kalau <=10 item, tidak perlu scroll
+
+        let scrollPos = 0;
+        let direction = 1; // 1: ke bawah, -1: ke atas
+
+        setInterval(() => {
+            scrollPos += direction;
+            col.scrollTop = scrollPos;
+
+            // Kalau sudah mentok ke bawah, balik ke atas
+            if (col.scrollTop + col.clientHeight >= col.scrollHeight) {
+                direction = -1;
+            }
+            // Kalau sudah balik ke atas, mulai turun lagi
+            else if (col.scrollTop <= 0) {
+                direction = 1;
+            }
+        }, 50); // Kecepatan scroll (50ms = smooth pelan)
+    }
+
     function sensorNama(nama) {
         if (nama.length <= 2) return nama;
         const awal = nama.slice(0, 2);
@@ -160,6 +189,13 @@
 
     loadAntrian();
     setInterval(loadAntrian, 30000);
+
+    // Jalankan auto-scroll untuk semua kolom
+    setTimeout(() => {
+        autoScrollColumn('belum_diterima');
+        autoScrollColumn('dilayani');
+        autoScrollColumn('selesai');
+    }, 1000); // Tunggu 1 detik setelah data dimuat
     </script>
 
 </body>
